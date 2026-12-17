@@ -2,7 +2,7 @@ name: Deploy static site to GitHub Pages
 
 on:
   push:
-    branches: [main, arena/be35fa4c-shporis]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -27,6 +27,9 @@ jobs:
         with:
           path: .
   deploy:
+    # GitHub Pages environment rules commonly allow only the default branch.
+    # Never attempt a Pages deployment from a feature/Arena branch.
+    if: github.ref == 'refs/heads/main'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
